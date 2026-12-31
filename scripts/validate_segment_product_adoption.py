@@ -1,4 +1,4 @@
-"""Independently validate the French customer-segment product scorecard.
+"""Independently validate the customer-segment product scorecard.
 
 The script reads source CSVs without changing them. Product facts are reduced to
 customer grain independently, and transactions are processed in chunks.
@@ -57,7 +57,7 @@ def count_rows(path: Path) -> int:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate the French customer-segment product scorecard")
+    parser = argparse.ArgumentParser(description="Validate the customer-segment product scorecard")
     parser.add_argument("--data-root", type=Path, required=True, help="directory containing the generated French CSV files")
     data_root = parser.parse_args().data_root
     customers = pd.read_csv(data_root / "customers.csv", usecols=["customer_id", "customer_segment"])
@@ -105,7 +105,7 @@ def main() -> None:
 
     assert result["customers"].sum() == 2_000
     assert (result[["account_customers", "card_customers", "loan_customers", "subscription_customers"]].le(result["customers"], axis=0)).all().all()
-    output = REPORT_ROOT / "french_segment_product_adoption.csv"
+    output = REPORT_ROOT / "segment_product_adoption.csv"
     result.to_csv(output, index=False, float_format="%.6f")
     print(f"PASS: source row counts verified: {actual_rows}")
     print(f"PASS: {len(result)} customer segments; {int(result['customers'].sum())} customers")

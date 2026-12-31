@@ -1,4 +1,4 @@
-# French Retail Banking Analytics
+# Retail Banking & Financial Performance Analytics
 
 An end-to-end analytics case study for a synthetic French retail-banking dataset. The project examines how customer segments differ in product ownership, account balances and observed transaction activity, with validated SQL, Python, Excel and Power BI deliverables.
 
@@ -21,7 +21,7 @@ The project does not attempt to estimate bank profitability, detect confirmed fr
 
 ### Power BI
 
-The Power BI project contains seven report pages: Executive Overview, Customer Analytics, Account Analytics, Transaction Analytics, Card Analytics, Loan Analytics and Subscription Analytics. The project file is available at [powerbi/FrenchFinancialAnalytics/FrenchFinancialAnalytics.pbip](powerbi/FrenchFinancialAnalytics/FrenchFinancialAnalytics.pbip).
+The Power BI project contains seven report pages: Executive Overview, Customer Analytics, Account Analytics, Transaction Analytics, Card Analytics, Loan Analytics and Subscription Analytics. The project file is available at [powerbi/RetailBankingAnalytics/RetailBankingAnalytics.pbip](powerbi/RetailBankingAnalytics/RetailBankingAnalytics.pbip).
 
 The PBIP report requires a local PostgreSQL connection for refresh. The public package should include sanitized screenshots captured from Power BI Desktop before publication.
 
@@ -41,7 +41,7 @@ The Excel workbook provides a compact management-oriented view of the same valid
 
 *Transaction Analysis — transaction volume, signed flow and transaction-type patterns.*
 
-The workbook is available at [excel/french_financial_analytics_dashboard.xlsx](excel/french_financial_analytics_dashboard.xlsx).
+The workbook is available at [excel/retail_banking_dashboard.xlsx](excel/retail_banking_dashboard.xlsx).
 
 ## Dataset and scope
 
@@ -71,7 +71,7 @@ The transaction period is 28 December 2023 to 27 December 2026. Monetary values 
 - PRIVATE and PREMIUM together account for approximately **64.68%** of the account-balance snapshot.
 - PRO_PREMIUM and PRO show the highest observed transaction intensity in the segment scorecard. These are descriptive patterns, not evidence of profitability or causation.
 
-The focused scorecard and its SQL/Python reconciliation are documented in [reports/phase9_segment_product_adoption.md](reports/phase9_segment_product_adoption.md).
+The focused scorecard and its SQL/Python reconciliation are documented in [reports/segment_product_adoption.md](reports/segment_product_adoption.md).
 
 ## Business implications
 
@@ -98,7 +98,7 @@ Product and transaction facts are aggregated independently at customer grain bef
 
 ```text
 ├── database/                 PostgreSQL database and schema scripts
-├── sql/french_banking/       French SQL analyses and KPI queries
+├── sql/banking_analytics/    Retail banking SQL analyses and KPI queries
 ├── scripts/                  Loading, validation and dashboard helpers
 ├── notebooks/                Executed Python EDA notebooks
 ├── excel/                    Excel dashboard and Power Query examples
@@ -120,7 +120,7 @@ The project is designed to be reproduced with a local PostgreSQL instance and th
 2. Copy [`.env.example`](.env.example) to `.env` and enter local PostgreSQL credentials. Do not commit `.env`.
 3. Start or connect to the project-scoped PostgreSQL instance at `127.0.0.1:5433`, database `financial_analytics`, and load the `french_banking` schema using the database scripts and setup guide in [`docs/`](docs/).
 4. Acquire or generate the French synthetic source data from the upstream repository, following its documentation and license. The validated configuration used 2,000 customers, seed 4242, the French locale and the default three-year window.
-5. Run the French loading and validation scripts under [`scripts/`](scripts/), then execute the SQL analyses under [`sql/french_banking/`](sql/french_banking/).
+5. Run the loading and validation scripts under [`scripts/`](scripts/), then execute the SQL analyses under [`sql/banking_analytics/`](sql/banking_analytics/).
 6. Open the executed notebooks to review the independent Python checks.
 7. Open the Excel workbook and the Power BI PBIP project. Refresh requires access to the local PostgreSQL database; credentials are not stored in the repository.
 

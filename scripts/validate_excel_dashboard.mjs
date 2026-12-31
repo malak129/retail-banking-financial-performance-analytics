@@ -1,0 +1,15 @@
+import fs from 'fs/promises';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const { SpreadsheetFile } = await import(process.env.ARTIFACT_TOOL_MODULE ?? '@oai/artifact-tool');
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const file=root+'/excel/retail_banking_dashboard.xlsx';
+const blob=await fs.readFile(file); const wb=await SpreadsheetFile.importXlsx(blob);
+wb.recalculate();
+const sheets=wb.worksheets.items.map(s=>s.name);
+const errors=wb.inspect({kind:'match',searchTerm:'#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!',options:{useRegex:true,maxResults:500}});
+const drawings=wb.inspect({kind:'drawing',summary:'Retail banking workbook charts'});
+const tables=wb.inspect({kind:'table',summary:'Retail banking workbook tables'});
+const report={file,sheets,formula_errors:errors,drawings,tables};
+await fs.writeFile(root+'/reports/excel_artifact_validation.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify({sheets,formula_errors:errors},null,2));

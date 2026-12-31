@@ -27,10 +27,10 @@ database/postgres_log.txt
 # Local source checkout and generated artifacts
 .source/
 reports/generated/
-reports/french_sql_results/
+reports/sql_results/
 excel/data_exports/
 reports/excel_previews/
-excel/previews_french/
+excel/previews/
 powerbi/*.pbix
 bigquery/*.json
 *.log

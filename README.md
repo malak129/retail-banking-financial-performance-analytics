@@ -10,14 +10,6 @@ An end-to-end Data Analyst portfolio project exploring customer behaviour, produ
 
 *Executive Dashboard — portfolio balances, loan principal and transaction activity.*
 
-![Customer Analysis](assets/screenshots/excel-customer-analysis.png)
-
-*Customer Analysis — segment populations, product ownership and observed activity.*
-
-![Transaction Analysis](assets/screenshots/excel-transaction-analysis.png)
-
-*Transaction Analysis — transaction volume, signed flows and transaction-type patterns.*
-
 ### Power BI report
 
 The interactive Power BI project contains seven pages: [Executive Overview, Customer Analytics, Account Analytics, Transaction Analytics, Card Analytics, Loan Analytics and Subscription Analytics](powerbi/RetailBankingAnalytics/RetailBankingAnalytics.pbip). It requires a local PostgreSQL connection for refresh.

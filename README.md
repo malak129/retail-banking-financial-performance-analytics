@@ -6,11 +6,15 @@ An end-to-end Data Analyst portfolio project exploring customer behaviour, produ
 
 ### Excel dashboard
 
-![Executive Dashboard](assets/screenshots/excel-executive-dashboard.png)
+<img src="assets/screenshots/excel-executive-dashboard.png" alt="Excel Executive Dashboard" width="900">
 
 *Executive Dashboard — portfolio balances, loan principal and transaction activity.*
 
 ### Power BI report
+
+<img src="assets/screenshots/powerbi-executive-overview.png" alt="Power BI Executive Overview" width="900">
+
+*Executive Overview — headline portfolio KPIs, date filtering and signed transaction flow.*
 
 The interactive Power BI project contains seven pages: [Executive Overview, Customer Analytics, Account Analytics, Transaction Analytics, Card Analytics, Loan Analytics and Subscription Analytics](powerbi/RetailBankingAnalytics/RetailBankingAnalytics.pbip). It requires a local PostgreSQL connection for refresh.
 

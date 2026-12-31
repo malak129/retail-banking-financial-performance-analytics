@@ -66,7 +66,7 @@ PRIVATE has the largest segment balance snapshot at €137.14m and an average of
 
 ### 5. PRO_PREMIUM and PRO show the highest observed activity intensity
 
-PRO_PREMIUM averages 5,420.11 transactions and 1,032.59 active transaction dates per customer. PRO averages 4,035.01 transactions and 932.87 active dates. Their average absolute transaction flows are also high, at €681,784.72 and €464,337.27 respectively. PRIVATE has a higher average absolute flow than PRO (€638,659.53 versus €464,337.27) but slightly fewer transactions per customer.
+PRO_PREMIUM averages 5,420.11 transactions and 1,032.56 active transaction dates per customer. PRO averages 4,035.01 transactions and 932.85 active dates. Their average absolute transaction flows are also high, at €681,784.72 and €464,337.27 respectively. PRIVATE has a higher average absolute flow than PRO (€638,659.53 versus €464,337.27) but slightly fewer transactions per customer.
 
 These patterns support differentiated service and cash-management conversations for business-oriented segments. They do not prove profitability, revenue generation, or a particular customer need.
 

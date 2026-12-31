@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "executive-overview",
+    "customer-analytics",
+    "account-analytics",
+    "transaction-analytics",
+    "card-analytics",
+    "loan-analytics",
+    "subscription-analytics"
+  ],
+  "activePageName": "subscription-analytics"
+}

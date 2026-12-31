@@ -1,0 +1,121 @@
+{
+  "source": "PostgreSQL financial_analytics.french_banking",
+  "files": {
+    "kpis": {
+      "rows": 1,
+      "columns": [
+        "customer_count",
+        "account_count",
+        "account_balance_snapshot",
+        "loan_count",
+        "loan_principal",
+        "loan_outstanding_snapshot",
+        "transaction_volume",
+        "signed_transaction_flow",
+        "card_count",
+        "card_payment_count",
+        "active_customer_count",
+        "fee_event_count"
+      ]
+    },
+    "monthly_transactions": {
+      "rows": 37,
+      "columns": [
+        "month",
+        "transaction_count",
+        "signed_flow",
+        "average_amount",
+        "incoming_count",
+        "incoming_amount",
+        "outgoing_count",
+        "outgoing_amount"
+      ]
+    },
+    "transaction_types": {
+      "rows": 8,
+      "columns": [
+        "transaction_type",
+        "payment_channel",
+        "transaction_count",
+        "signed_flow",
+        "average_amount"
+      ]
+    },
+    "customer_segments": {
+      "rows": 10,
+      "columns": [
+        "customer_segment",
+        "profile",
+        "customer_count",
+        "average_age",
+        "average_financial_score",
+        "average_monthly_income"
+      ]
+    },
+    "account_types": {
+      "rows": 9,
+      "columns": [
+        "account_type",
+        "status",
+        "account_count",
+        "balance_snapshot",
+        "average_balance"
+      ]
+    },
+    "customer_activity": {
+      "rows": 10,
+      "columns": [
+        "customer_segment",
+        "profile",
+        "customer_count",
+        "account_count",
+        "balance_snapshot",
+        "transaction_count",
+        "signed_flow",
+        "card_count"
+      ]
+    },
+    "card_activity": {
+      "rows": 3,
+      "columns": [
+        "transaction_type",
+        "payment_channel",
+        "transaction_count",
+        "absolute_spend",
+        "average_spend"
+      ]
+    },
+    "top_merchants": {
+      "rows": 20,
+      "columns": [
+        "merchant_name",
+        "merchant_category",
+        "transaction_count",
+        "absolute_spend"
+      ]
+    },
+    "loans": {
+      "rows": 9,
+      "columns": [
+        "loan_type",
+        "status",
+        "loan_count",
+        "principal",
+        "outstanding_balance_snapshot",
+        "average_annual_rate",
+        "average_monthly_payment"
+      ]
+    },
+    "subscriptions": {
+      "rows": 31,
+      "columns": [
+        "category",
+        "subcategory",
+        "status",
+        "subscription_count",
+        "recurring_amount",
+        "average_frequency_months"
+      ]
+    }
+  }
+}

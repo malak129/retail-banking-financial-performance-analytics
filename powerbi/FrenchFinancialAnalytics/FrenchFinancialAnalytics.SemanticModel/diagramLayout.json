@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1003.4134400686023,
+            "y": 387.29914134427338
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "10000000-0000-4000-8000-000000000009",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 483.02444050263068,
+            "y": 466.67452875915461
+          },
+          "nodeIndex": "DimAccounts",
+          "nodeLineageTag": "10000000-0000-4000-8000-000000000002",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 482.38888020315244,
+            "y": 776.59828268854676
+          },
+          "nodeIndex": "DimCards",
+          "nodeLineageTag": "10000000-0000-4000-8000-000000000003",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 195.99973678588304,
+            "y": 610.37904145708808
+          },
+          "nodeIndex": "DimCustomers",
+          "nodeLineageTag": "10000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 322.49585216827296,
+            "y": -50
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "10000000-0000-4000-8000-000000000008",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 769.4134400686022,
+            "y": 471.51962632957168
+          },
+          "nodeIndex": "DimLoans",
+          "nodeLineageTag": "10000000-0000-4000-8000-000000000004",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1287.4134400686023,
+            "y": 437.29914134427338
+          },
+          "nodeIndex": "DimMerchants",
+          "nodeLineageTag": "10000000-0000-4000-8000-000000000006",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 178.9972033940885
+          },
+          "nodeIndex": "DimSubscriptions",
+          "nodeLineageTag": "10000000-0000-4000-8000-000000000005",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 607.87605024644563,
+            "y": 113.14446616038845
+          },
+          "nodeIndex": "FactTransactions",
+          "nodeLineageTag": "10000000-0000-4000-8000-000000000007",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,9 @@
+transaction_type,payment_channel,transaction_count,signed_flow,average_amount
+card_payment_online,online,1469016,-81660048.44,-55.588263463434025
+card_payment_contactless,contactless,1425907,-54148856.18,-37.975026548014704
+card_payment,in_store,1012605,-37185455.82,-36.72256785222273
+fee,direct_debit,251105,-4378588.74,-17.43728217279624
+sepa_direct_debit,direct_debit,240712,-81314864.95,-337.80976831234005
+atm_withdrawal,atm,161398,-13190590.0,-81.72709699004945
+internal_transfer,transfer,78614,0.0,0.0
+sepa_credit_transfer,transfer,75720,298943357.15,3948.0105276016902

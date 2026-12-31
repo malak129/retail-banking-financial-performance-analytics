@@ -1,0 +1,4 @@
+transaction_type,payment_channel,transaction_count,absolute_spend,average_spend
+card_payment_online,online,1469016,81660048.44,55.588263463434025
+card_payment_contactless,contactless,1425907,54148856.18,37.975026548014704
+card_payment,in_store,1012605,37185455.82,36.72256785222273

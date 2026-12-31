@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "subscription_categories",
+  "position": {
+    "x": 30,
+    "y": 240,
+    "z": 1,
+    "height": 390,
+    "width": 600,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSubscriptions"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "DimSubscriptions.category",
+              "nativeQueryRef": "category",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Recurring Subscription Amount"
+                }
+              },
+              "queryRef": "_Measures.Recurring Subscription Amount",
+              "nativeQueryRef": "Recurring Subscription Amount"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

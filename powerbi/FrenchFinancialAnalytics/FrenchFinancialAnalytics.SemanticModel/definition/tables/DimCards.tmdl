@@ -1,0 +1,54 @@
+table DimCards
+	lineageTag: 10000000-0000-4000-8000-000000000003
+
+	column card_id
+		dataType: string
+		lineageTag: 0d0c4eeb-804f-46fa-90c6-82c17b7da808
+		summarizeBy: none
+		sourceColumn: card_id
+
+	column account_id
+		dataType: string
+		lineageTag: d503f7f3-b257-4aa0-88c5-af27b6d75efe
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 0d09fabc-3ddf-49ec-8de4-4f978ff8bdab
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column scheme
+		dataType: string
+		lineageTag: 273493bb-15ac-43bc-b460-cebe77a381ad
+		summarizeBy: none
+		sourceColumn: scheme
+
+	column type
+		dataType: string
+		lineageTag: d03fad62-2310-4af0-b3a5-e735c53d5a64
+		summarizeBy: none
+		sourceColumn: type
+
+	column product
+		dataType: string
+		lineageTag: e5ee1686-6814-4345-b40e-13abe1b4bdbe
+		summarizeBy: none
+		sourceColumn: product
+
+	column status
+		dataType: string
+		lineageTag: 5d35bd3b-82d2-4a82-8a66-87017847dd7c
+		summarizeBy: none
+		sourceColumn: status
+
+	partition DimCards = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "financial_analytics"),
+				    Data = Value.NativeQuery(Source, "SELECT card_id, account_id, customer_id, scheme, type, product, status FROM french_banking.cards")
+				in
+				    Data
+

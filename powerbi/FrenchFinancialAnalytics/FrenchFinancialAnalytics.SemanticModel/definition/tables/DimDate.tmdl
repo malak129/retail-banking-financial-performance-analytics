@@ -1,0 +1,46 @@
+table DimDate
+	lineageTag: 10000000-0000-4000-8000-000000000008
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c97599c6-ce91-43ed-8bb2-00a5f58d46ee
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 22a3a13d-ceb6-4632-8541-c94286ec7311
+			defaultHierarchy: LocalDateTable_7168dbdb-4ce5-4a3d-af2f-6e827690a85f.'Date Hierarchy'
+
+	column Year
+		dataType: int64
+		lineageTag: c4f5e18e-931d-4f50-959a-3685f2a74724
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		lineageTag: f24a8478-9113-4b35-93bd-caad8ce59aeb
+		summarizeBy: sum
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: a0e89ffe-6c98-40d4-b9d4-41c3271e7504
+		summarizeBy: none
+		sourceColumn: Month
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "financial_analytics"),
+				    Data = Value.NativeQuery(Source, "SELECT DISTINCT transaction_timestamp::date AS ""Date"", EXTRACT(YEAR FROM transaction_timestamp)::int AS ""Year"", EXTRACT(MONTH FROM transaction_timestamp)::int AS ""Month Number"", TO_CHAR(transaction_timestamp, 'Mon') AS ""Month"" FROM french_banking.transactions ORDER BY 1")
+				in
+				    Data
+

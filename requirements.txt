@@ -1,0 +1,10 @@
+pandas
+numpy
+SQLAlchemy
+psycopg[binary]
+matplotlib
+seaborn
+jupyter
+nbformat
+nbclient
+XlsxWriter

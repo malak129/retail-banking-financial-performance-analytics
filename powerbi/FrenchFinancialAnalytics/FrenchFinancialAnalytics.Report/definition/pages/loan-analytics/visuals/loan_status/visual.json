@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "loan_status",
+  "position": {
+    "x": 650,
+    "y": 240,
+    "z": 1,
+    "height": 390,
+    "width": 570,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimLoans"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "DimLoans.status",
+              "nativeQueryRef": "status",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Loan Count"
+                }
+              },
+              "queryRef": "_Measures.Loan Count",
+              "nativeQueryRef": "Loan Count"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

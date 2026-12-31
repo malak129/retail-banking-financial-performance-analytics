@@ -1,0 +1,131 @@
+table _Measures
+	lineageTag: 10000000-0000-4000-8000-000000000009
+
+	measure 'Customer Count' = DISTINCTCOUNT(DimCustomers[customer_id])
+		formatString: #,##0
+		displayFolder: Customers
+		lineageTag: 9e65d9b0-13af-463d-a5a0-273c1bab51da
+
+	measure 'Active Customers' = DISTINCTCOUNT(FactTransactions[customer_id])
+		formatString: #,##0
+		displayFolder: Customers
+		lineageTag: bb755801-b592-4201-ab16-8308f5bcad82
+
+	measure 'Account Count' = DISTINCTCOUNT(DimAccounts[account_id])
+		formatString: #,##0
+		displayFolder: Accounts
+		lineageTag: 9696d3f8-4b93-4a83-b275-dbe7e3fbcbd2
+
+	measure 'Account Balance Snapshot' = SUM(DimAccounts[current_balance])
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		displayFolder: Accounts
+		lineageTag: 179a78ac-002f-4ae5-b2d5-5772d9093a05
+
+	measure 'Transaction Volume' = COUNTROWS(FactTransactions)
+		formatString: #,##0
+		displayFolder: Transactions
+		lineageTag: e26d4c45-099a-48b9-9403-611ee51f11f0
+
+	measure 'Signed Transaction Flow' = SUM(FactTransactions[amount])
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		displayFolder: Transactions
+		lineageTag: 32c324d4-cc76-4a46-985f-1036ac101cf2
+
+	measure 'Average Transaction Amount' = AVERAGE(FactTransactions[amount])
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		displayFolder: Transactions
+		lineageTag: f0e968aa-0a75-4758-b6f2-1b781cfbb127
+
+	measure 'Incoming Transaction Flow' = CALCULATE([Signed Transaction Flow], FactTransactions[amount] > 0)
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		displayFolder: Transactions
+		lineageTag: 58dc391a-02ce-4b80-93fb-f703679db443
+
+	measure 'Outgoing Transaction Flow' = CALCULATE([Signed Transaction Flow], FactTransactions[amount] < 0)
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		displayFolder: Transactions
+		lineageTag: 1dc76cee-8194-4652-af88-875301f667d7
+
+	measure 'Card Payment Transactions' = CALCULATE([Transaction Volume], KEEPFILTERS(FactTransactions[transaction_type] IN {"card_payment", "card_payment_online", "card_payment_contactless"}))
+		formatString: #,##0
+		displayFolder: Cards
+		lineageTag: f86ad728-d5b2-4ff8-8c84-c4bfd6c8da5c
+
+	measure 'Card Payment Rate' = DIVIDE([Card Payment Transactions], [Transaction Volume])
+		formatString: 0.0%
+		displayFolder: Cards
+		lineageTag: b28e118b-695f-44d8-82e6-7bf2b283fa83
+
+	measure 'Card Payment Absolute Spend' = CALCULATE(SUMX(FactTransactions, ABS(FactTransactions[amount])), KEEPFILTERS(FactTransactions[transaction_type] IN {"card_payment", "card_payment_online", "card_payment_contactless"}))
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		displayFolder: Cards
+		lineageTag: e7f70db4-a4a2-4ed5-ab0d-0e4acd227279
+
+	measure 'Loan Count' = DISTINCTCOUNT(DimLoans[loan_id])
+		formatString: #,##0
+		displayFolder: Loans
+		lineageTag: 951e3393-1e4f-430b-9881-327e1fc16287
+
+	measure 'Loan Principal' = SUM(DimLoans[principal])
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		displayFolder: Loans
+		lineageTag: 23e9c425-d4f3-4ad1-bd4f-2fbb5c89cf8d
+
+	measure 'Loan Outstanding Snapshot' = SUM(DimLoans[outstanding_balance])
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		displayFolder: Loans
+		lineageTag: 10b39d11-b035-4066-8a8c-ef174d73b28e
+
+	measure 'Subscription Count' = DISTINCTCOUNT(DimSubscriptions[subscription_id])
+		formatString: #,##0
+		displayFolder: Subscriptions
+		lineageTag: 4db58ba9-616d-4c92-b127-c599f996cab9
+
+	measure 'Recurring Subscription Amount' = SUM(DimSubscriptions[amount])
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		displayFolder: Subscriptions
+		lineageTag: 87a89c5c-7f0b-4545-a686-49e837dbcb3b
+
+	measure 'Fee Events' = CALCULATE([Transaction Volume], KEEPFILTERS(FactTransactions[transaction_type] IN {"fee", "rejection_fee"}))
+		formatString: #,##0
+		displayFolder: Transactions
+		lineageTag: 5c17d325-5265-4377-937e-0ce56fd4ef3a
+
+	measure 'Current Month Signed Flow' = CALCULATE([Signed Transaction Flow], DATESMTD(DimDate[Date]))
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: 25829ff1-d598-430e-afa6-fed4ae9d78e8
+
+	measure 'Previous Month Signed Flow' = CALCULATE([Signed Transaction Flow], DATEADD(DimDate[Date], -1, MONTH))
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: 398e4e9b-a4be-45a4-8a14-43840cad4d71
+
+	measure 'Account Owners' = DISTINCTCOUNT(DimAccounts[customer_id])
+		formatString: #,##0
+		displayFolder: Product Adoption
+		lineageTag: 4db58ba9-616d-4c92-b127-c599f996cab1
+
+	measure 'Card Owners' = DISTINCTCOUNT(DimCards[customer_id])
+		formatString: #,##0
+		displayFolder: Product Adoption
+		lineageTag: 4db58ba9-616d-4c92-b127-c599f996cab2
+
+	measure 'Loan Owners' = DISTINCTCOUNT(DimLoans[customer_id])
+		formatString: #,##0
+		displayFolder: Product Adoption
+		lineageTag: 4db58ba9-616d-4c92-b127-c599f996cab3
+
+	measure 'Subscription Owners' = DISTINCTCOUNT(DimSubscriptions[customer_id])
+		formatString: #,##0
+		displayFolder: Product Adoption
+		lineageTag: 4db58ba9-616d-4c92-b127-c599f996cab4
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    _Measures = #table({}, {})
+				in
+				    _Measures
+

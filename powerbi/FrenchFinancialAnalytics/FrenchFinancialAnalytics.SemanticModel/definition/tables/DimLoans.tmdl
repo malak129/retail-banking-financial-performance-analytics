@@ -1,0 +1,72 @@
+table DimLoans
+	lineageTag: 10000000-0000-4000-8000-000000000004
+
+	column loan_id
+		dataType: string
+		lineageTag: ccda0ded-88e6-45ad-926d-bcebfdc2e974
+		summarizeBy: none
+		sourceColumn: loan_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 8b08aefd-749e-4fff-9188-51ecdad56ee1
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column account_id
+		dataType: string
+		lineageTag: 1c1e9f72-30f4-479b-b819-b6b42eee3a58
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column loan_type
+		dataType: string
+		lineageTag: 5b6ea105-b2a3-42be-98e9-013e20924911
+		summarizeBy: none
+		sourceColumn: loan_type
+
+	column status
+		dataType: string
+		lineageTag: c2392e7b-5383-44dd-9729-109bba7c8999
+		summarizeBy: none
+		sourceColumn: status
+
+	column principal
+		dataType: double
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		lineageTag: 29122ed3-4203-4131-9e72-9cbd65d15306
+		summarizeBy: sum
+		sourceColumn: principal
+
+	column outstanding_balance
+		dataType: double
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		lineageTag: 6017e0a3-34ba-4a08-b7d6-d9f8cdb274f4
+		summarizeBy: sum
+		sourceColumn: outstanding_balance
+
+	column annual_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 95fb12df-164e-4b3a-96a9-889061cf1aa7
+		summarizeBy: sum
+		sourceColumn: annual_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_payment
+		dataType: double
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		lineageTag: e44c8289-d985-4e89-ac25-0f7fa3f85bb9
+		summarizeBy: sum
+		sourceColumn: monthly_payment
+
+	partition DimLoans = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "financial_analytics"),
+				    Data = Value.NativeQuery(Source, "SELECT loan_id, customer_id, account_id, loan_type, status, principal, outstanding_balance, annual_rate, monthly_payment FROM french_banking.loans")
+				in
+				    Data
+

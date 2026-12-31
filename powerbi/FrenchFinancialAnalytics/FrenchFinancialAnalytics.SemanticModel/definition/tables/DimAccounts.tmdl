@@ -1,0 +1,60 @@
+table DimAccounts
+	lineageTag: 10000000-0000-4000-8000-000000000002
+
+	column account_id
+		dataType: string
+		lineageTag: c5a9e085-744e-48e5-9bad-05c9840deea4
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 8dca5d10-55d8-4a3e-8443-0821b229e0be
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column account_type
+		dataType: string
+		lineageTag: cb9ce423-477e-4807-8723-d2e5cd8db5d7
+		summarizeBy: none
+		sourceColumn: account_type
+
+	column role
+		dataType: string
+		lineageTag: 312f45ac-1364-4709-8b01-525b6b6d38b4
+		summarizeBy: none
+		sourceColumn: role
+
+	column status
+		dataType: string
+		lineageTag: 50f94052-bb09-4903-bb3b-05c6af5e89b1
+		summarizeBy: none
+		sourceColumn: status
+
+	column opened_at
+		dataType: dateTime
+		lineageTag: 860329f0-ba15-4b61-a10d-2a834cea7544
+		summarizeBy: none
+		sourceColumn: opened_at
+
+		variation Variation
+			isDefault
+			relationship: 18909530-97af-44d6-8ee7-ff7c334abbf8
+			defaultHierarchy: LocalDateTable_bdde9ec1-232f-47b4-8fbf-a2d232a3eb1b.'Date Hierarchy'
+
+	column current_balance
+		dataType: double
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		lineageTag: 609343a0-1534-49ad-b45c-4eec8c95478c
+		summarizeBy: sum
+		sourceColumn: current_balance
+
+	partition DimAccounts = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "financial_analytics"),
+				    Data = Value.NativeQuery(Source, "SELECT account_id, customer_id, account_type, role, status, opened_at, current_balance FROM french_banking.accounts")
+				in
+				    Data
+

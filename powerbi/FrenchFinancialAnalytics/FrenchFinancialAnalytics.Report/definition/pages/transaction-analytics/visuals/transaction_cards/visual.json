@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "transaction_cards",
+  "position": {
+    "x": 30,
+    "y": 30,
+    "z": 0,
+    "height": 180,
+    "width": 1220,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Transaction Volume"
+                }
+              },
+              "queryRef": "_Measures.Transaction Volume",
+              "nativeQueryRef": "Transaction Volume"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Signed Transaction Flow"
+                }
+              },
+              "queryRef": "_Measures.Signed Transaction Flow",
+              "nativeQueryRef": "Signed Transaction Flow"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Incoming Transaction Flow"
+                }
+              },
+              "queryRef": "_Measures.Incoming Transaction Flow",
+              "nativeQueryRef": "Incoming Transaction Flow"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Outgoing Transaction Flow"
+                }
+              },
+              "queryRef": "_Measures.Outgoing Transaction Flow",
+              "nativeQueryRef": "Outgoing Transaction Flow"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

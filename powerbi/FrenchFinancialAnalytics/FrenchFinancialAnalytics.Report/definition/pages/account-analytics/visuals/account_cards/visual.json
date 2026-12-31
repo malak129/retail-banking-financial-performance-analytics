@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "account_cards",
+  "position": {
+    "x": 30,
+    "y": 30,
+    "z": 0,
+    "height": 180,
+    "width": 1220,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Account Count"
+                }
+              },
+              "queryRef": "_Measures.Account Count",
+              "nativeQueryRef": "Account Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Account Balance Snapshot"
+                }
+              },
+              "queryRef": "_Measures.Account Balance Snapshot",
+              "nativeQueryRef": "Account Balance Snapshot"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

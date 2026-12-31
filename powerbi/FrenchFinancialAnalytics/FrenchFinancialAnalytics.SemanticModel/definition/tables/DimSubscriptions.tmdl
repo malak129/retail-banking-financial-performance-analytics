@@ -1,0 +1,55 @@
+table DimSubscriptions
+	lineageTag: 10000000-0000-4000-8000-000000000005
+
+	column subscription_id
+		dataType: string
+		lineageTag: 2df398d7-851d-4900-91c1-9fccb88c7841
+		summarizeBy: none
+		sourceColumn: subscription_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 2e97251b-3c90-4f06-92f2-44b17178a9cf
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column account_id
+		dataType: string
+		lineageTag: 4d3108e6-9369-4f64-af6f-4a8e6c053e5b
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column category
+		dataType: string
+		lineageTag: 43692c11-e2fd-474c-a00a-e6b408b6747b
+		summarizeBy: none
+		sourceColumn: category
+
+	column subcategory
+		dataType: string
+		lineageTag: a2ca6c50-abac-460c-a72b-ef2806d503a6
+		summarizeBy: none
+		sourceColumn: subcategory
+
+	column status
+		dataType: string
+		lineageTag: 06fa8754-e1be-4868-872b-44eae619454c
+		summarizeBy: none
+		sourceColumn: status
+
+	column amount
+		dataType: double
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		lineageTag: f64ab3f5-f284-4534-b809-5cdec62a2cf7
+		summarizeBy: sum
+		sourceColumn: amount
+
+	partition DimSubscriptions = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "financial_analytics"),
+				    Data = Value.NativeQuery(Source, "SELECT subscription_id, customer_id, account_id, category, subcategory, status, amount FROM french_banking.subscriptions")
+				in
+				    Data
+

@@ -1,0 +1,42 @@
+table DimMerchants
+	lineageTag: 10000000-0000-4000-8000-000000000006
+
+	column merchant_id
+		dataType: string
+		lineageTag: 5969fc9a-6f1e-41bd-97e2-291c8e88a6ba
+		summarizeBy: none
+		sourceColumn: merchant_id
+
+	column name
+		dataType: string
+		lineageTag: a502c221-1a3b-4773-ad8c-7961ac5d7fa0
+		summarizeBy: none
+		sourceColumn: name
+
+	column category
+		dataType: string
+		lineageTag: f600add0-c662-4cb5-aa40-844d92fd75a5
+		summarizeBy: none
+		sourceColumn: category
+
+	column subcategory
+		dataType: string
+		lineageTag: 60982d4f-24c4-4f74-9e3f-606f505e8ac2
+		summarizeBy: none
+		sourceColumn: subcategory
+
+	column channel
+		dataType: string
+		lineageTag: 81a2b85f-3725-4f71-9ea6-3cf7715f0173
+		summarizeBy: none
+		sourceColumn: channel
+
+	partition DimMerchants = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "financial_analytics"),
+				    Data = Value.NativeQuery(Source, "SELECT merchant_id, name, category, subcategory, channel FROM french_banking.merchants")
+				in
+				    Data
+

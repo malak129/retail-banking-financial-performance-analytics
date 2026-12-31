@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DimCustomers","DimAccounts","DimCards","DimLoans","DimSubscriptions","DimMerchants","FactTransactions","DimDate","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table DimCustomers
+ref table DimAccounts
+ref table DimCards
+ref table DimLoans
+ref table DimSubscriptions
+ref table DimMerchants
+ref table FactTransactions
+ref table DimDate
+ref table _Measures
+ref table DateTableTemplate_d195c23a-6d4d-495d-a9ad-c49fa5caa778
+ref table LocalDateTable_f93c3b9c-cf6c-431a-ae5f-99c8441459a5
+ref table LocalDateTable_bdde9ec1-232f-47b4-8fbf-a2d232a3eb1b
+ref table LocalDateTable_7168dbdb-4ce5-4a3d-af2f-6e827690a85f
+

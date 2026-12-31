@@ -1,0 +1,34 @@
+{
+  "source_csv_counts": {
+    "card_payment_contactless": 1425907,
+    "card_payment_online": 1469016,
+    "card_payment": 1012605,
+    "atm_withdrawal": 161398,
+    "sepa_direct_debit": 240712,
+    "sepa_credit_transfer": 75720,
+    "internal_transfer": 78614,
+    "fee": 251105
+  },
+  "postgres_transaction_type_counts": {
+    "atm_withdrawal": 161398,
+    "card_payment": 1012605,
+    "card_payment_contactless": 1425907,
+    "card_payment_online": 1469016,
+    "fee": 251105,
+    "internal_transfer": 78614,
+    "sepa_credit_transfer": 75720,
+    "sepa_direct_debit": 240712
+  },
+  "postgres_definitions": {
+    "fee_exact": 251105,
+    "rejection_fee_exact": 0,
+    "fee_family": 251105,
+    "excel_kpi": 251105
+  },
+  "source_emission_order_fee_check": {
+    "fee_rows_with_prior_snapshot": 251105,
+    "fee_rows_unchanged_from_prior_snapshot": 144303
+  },
+  "excel_extraction_definition": "transaction_type IN ('fee','rejection_fee')",
+  "earlier_144303_definition": "unchanged fee balance snapshots in source emission order, not total fee events"
+}

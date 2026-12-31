@@ -1,0 +1,39 @@
+relationship 8a0c0001-0000-4000-8000-000000000001
+	fromColumn: FactTransactions.account_id
+	toColumn: DimAccounts.account_id
+
+relationship 8a0c0001-0000-4000-8000-000000000002
+	fromColumn: DimAccounts.customer_id
+	toColumn: DimCustomers.customer_id
+
+relationship 8a0c0001-0000-4000-8000-000000000003
+	fromColumn: DimCards.account_id
+	toColumn: DimAccounts.account_id
+
+relationship 8a0c0001-0000-4000-8000-000000000004
+	fromColumn: DimLoans.account_id
+	toColumn: DimAccounts.account_id
+
+relationship 8a0c0001-0000-4000-8000-000000000005
+	fromColumn: DimSubscriptions.account_id
+	toColumn: DimAccounts.account_id
+
+relationship 8a0c0001-0000-4000-8000-000000000006
+	fromColumn: FactTransactions.transaction_date
+	toColumn: DimDate.Date
+
+relationship 75274a38-0015-405c-b457-60261903a36d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCustomers.customer_since
+	toColumn: LocalDateTable_f93c3b9c-cf6c-431a-ae5f-99c8441459a5.Date
+
+relationship 18909530-97af-44d6-8ee7-ff7c334abbf8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimAccounts.opened_at
+	toColumn: LocalDateTable_bdde9ec1-232f-47b4-8fbf-a2d232a3eb1b.Date
+
+relationship 22a3a13d-ceb6-4632-8541-c94286ec7311
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_7168dbdb-4ce5-4a3d-af2f-6e827690a85f.Date
+

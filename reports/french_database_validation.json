@@ -1,0 +1,247 @@
+{
+  "schema": "french_banking",
+  "tables": {
+    "customers": {
+      "source_rows": 2000,
+      "database_rows": 2000,
+      "source_duplicate_ids": 0,
+      "database_duplicate_key_groups": 0,
+      "database_null_keys": 0,
+      "row_count_match": true
+    },
+    "accounts": {
+      "source_rows": 6023,
+      "database_rows": 6023,
+      "source_duplicate_ids": 0,
+      "database_duplicate_key_groups": 0,
+      "database_null_keys": 0,
+      "row_count_match": true
+    },
+    "cards": {
+      "source_rows": 3590,
+      "database_rows": 3590,
+      "source_duplicate_ids": 0,
+      "database_duplicate_key_groups": 0,
+      "database_null_keys": 0,
+      "row_count_match": true
+    },
+    "subscriptions": {
+      "source_rows": 13661,
+      "database_rows": 13661,
+      "source_duplicate_ids": 0,
+      "database_duplicate_key_groups": 0,
+      "database_null_keys": 0,
+      "row_count_match": true
+    },
+    "loans": {
+      "source_rows": 814,
+      "database_rows": 814,
+      "source_duplicate_ids": 0,
+      "database_duplicate_key_groups": 0,
+      "database_null_keys": 0,
+      "row_count_match": true
+    },
+    "merchants": {
+      "source_rows": 148,
+      "database_rows": 148,
+      "source_duplicate_ids": 0,
+      "database_duplicate_key_groups": 0,
+      "database_null_keys": 0,
+      "row_count_match": true
+    },
+    "transactions": {
+      "source_rows": 4715077,
+      "database_rows": 4715077,
+      "source_duplicate_ids": 0,
+      "database_duplicate_key_groups": 0,
+      "database_null_keys": 0,
+      "row_count_match": true
+    }
+  },
+  "checks": {
+    "foreign_keys": {
+      "accounts.customer_id->customers.customer_id": 0,
+      "cards.account_id->accounts.account_id": 0,
+      "cards.customer_id->customers.customer_id": 0,
+      "subscriptions.customer_id->customers.customer_id": 0,
+      "subscriptions.account_id->accounts.account_id": 0,
+      "loans.customer_id->customers.customer_id": 0,
+      "loans.account_id->accounts.account_id": 0,
+      "transactions.account_id->accounts.account_id": 0,
+      "transactions.customer_id->customers.customer_id": 0
+    },
+    "currency_values": [
+      "EUR"
+    ],
+    "transaction_date_range": [
+      "2023-12-28 00:05:56",
+      "2026-12-27 23:57:08"
+    ],
+    "constraint_counts": {
+      "f": 9,
+      "c": 21,
+      "u": 1,
+      "p": 7,
+      "n": 104
+    },
+    "index_count": 20,
+    "financial_column_data_types": {
+      "accounts.initial_balance": {
+        "data_type": "numeric",
+        "numeric_precision": null,
+        "numeric_scale": null
+      },
+      "accounts.current_balance": {
+        "data_type": "numeric",
+        "numeric_precision": null,
+        "numeric_scale": null
+      },
+      "loans.principal": {
+        "data_type": "numeric",
+        "numeric_precision": null,
+        "numeric_scale": null
+      },
+      "loans.outstanding_balance": {
+        "data_type": "numeric",
+        "numeric_precision": null,
+        "numeric_scale": null
+      },
+      "transactions.amount": {
+        "data_type": "numeric",
+        "numeric_precision": null,
+        "numeric_scale": null
+      },
+      "transactions.balance_after_transaction": {
+        "data_type": "numeric",
+        "numeric_precision": null,
+        "numeric_scale": null
+      }
+    },
+    "all_row_counts_match": true,
+    "all_database_keys_valid": true,
+    "all_foreign_keys_valid": true,
+    "eur_only": true,
+    "validation_passed": true
+  },
+  "aggregates": {
+    "accounts.current_balance": "276634967.02511247524466778",
+    "accounts.initial_balance": "246992792.09",
+    "loans.principal": "116705305.54",
+    "loans.outstanding_balance": "98800649.88",
+    "loans.monthly_payment": "779116.21",
+    "subscriptions.amount": "485653.28",
+    "transactions.amount": "27064953.02"
+  },
+  "fee_validation": {
+    "fee_rows": 251105,
+    "fee_rows_unchanged_from_previous_emitted_snapshot": 144235
+  },
+  "source": {
+    "customers": {
+      "rows": 2000,
+      "duplicate_ids": 0,
+      "blank_key": 0,
+      "sums": {},
+      "date_ranges": {
+        "customer_since": [
+          "1996-01-08",
+          "2026-12-23"
+        ],
+        "birth_date": [
+          "1938-02-06",
+          "2008-12-24"
+        ]
+      }
+    },
+    "accounts": {
+      "rows": 6023,
+      "duplicate_ids": 0,
+      "blank_key": 0,
+      "sums": {
+        "initial_balance": "246992792.09",
+        "current_balance": "276634967.02511247524466778"
+      },
+      "date_ranges": {
+        "opened_at": [
+          "1996-01-08",
+          "2026-12-26"
+        ]
+      }
+    },
+    "cards": {
+      "rows": 3590,
+      "duplicate_ids": 0,
+      "blank_key": 0,
+      "sums": {},
+      "date_ranges": {
+        "issued_at": [
+          "1996-02-04",
+          "2026-12-26"
+        ],
+        "expires_at": [
+          "1999-04-02",
+          "2031-12-25"
+        ]
+      }
+    },
+    "subscriptions": {
+      "rows": 13661,
+      "duplicate_ids": 0,
+      "blank_key": 0,
+      "sums": {
+        "amount": "485653.28"
+      },
+      "date_ranges": {
+        "start_date": [
+          "2022-12-28",
+          "2026-11-09"
+        ],
+        "end_date": [
+          "2023-08-12",
+          "2027-04-26"
+        ]
+      }
+    },
+    "loans": {
+      "rows": 814,
+      "duplicate_ids": 0,
+      "blank_key": 0,
+      "sums": {
+        "principal": "116705305.54",
+        "outstanding_balance": "98800649.88",
+        "monthly_payment": "779116.21"
+      },
+      "date_ranges": {
+        "start_date": [
+          "2016-01-17",
+          "2026-12-27"
+        ],
+        "end_date": [
+          "2017-11-08",
+          "2051-12-13"
+        ]
+      }
+    },
+    "merchants": {
+      "rows": 148,
+      "duplicate_ids": 0,
+      "blank_key": 0,
+      "sums": {},
+      "date_ranges": {}
+    },
+    "transactions": {
+      "rows": 4715077,
+      "duplicate_ids": 0,
+      "blank_key": 0,
+      "sums": {
+        "amount": "27064953.02"
+      },
+      "date_ranges": {
+        "timestamp": [
+          "2023-12-28T00:05:56",
+          "2026-12-27T23:57:08"
+        ]
+      }
+    }
+  }
+}

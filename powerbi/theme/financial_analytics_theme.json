@@ -1,0 +1,21 @@
+{
+  "name": "Financial Analytics Navy",
+  "dataColors": ["#233B50", "#336B87", "#5B9AA8", "#2E7D5B", "#B7791F", "#C0392B", "#7A8793"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2933",
+  "tableAccent": "#336B87",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{"show": true, "fontFamily": "Aptos", "fontSize": 12, "fontColor": {"solid": {"color": "#233B50"}}}],
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+        "border": [{"show": false}]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{"color": {"solid": {"color": "#F7FAFC"}}, "transparency": 0}]
+      }
+    }
+  }
+}

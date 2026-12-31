@@ -1,0 +1,52 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Raw and generated data
+data/raw/*
+data/processed/*
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+database/postgres_data/
+database/postgres_log.txt
+*.duckdb
+*.parquet
+*.feather
+
+# Local source checkout and generated artifacts
+.source/
+reports/generated/
+reports/french_sql_results/
+excel/data_exports/
+reports/excel_previews/
+excel/previews_french/
+powerbi/*.pbix
+bigquery/*.json
+*.log
+
+# Local migration, database and application state
+/migration_staging/
+database/postgres_data/
+database/*.log
+powerbi/**/.pbi/
+excel/~$*
+*.bak
+*.tmp
+reports/powerbi_registry_backup_*.reg
+reports/powerbi_registry_acl_backup_*.txt
+reports/*_backup.*
+
+# Notebook/runtime artifacts
+.ipynb_checkpoints/
+

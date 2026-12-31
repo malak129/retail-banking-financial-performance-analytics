@@ -1,0 +1,95 @@
+table FactTransactions
+	lineageTag: 10000000-0000-4000-8000-000000000007
+
+	column transaction_id
+		dataType: string
+		lineageTag: ef882b98-d427-4378-a2dd-7100221b3583
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+	column account_id
+		dataType: string
+		lineageTag: f9eae139-589f-4832-a36c-d2c4e15049b6
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 814eec90-0fdb-48cc-909e-6c0242e8f768
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column transaction_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 791ed1f4-ec99-4453-bebb-e0af27a82fd2
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+	column transaction_type
+		dataType: string
+		lineageTag: 657da1b7-0b22-4427-96cc-e96e3f2a1104
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+	column payment_channel
+		dataType: string
+		lineageTag: f9406c61-d650-4f97-a5c6-d33ef0335595
+		summarizeBy: none
+		sourceColumn: payment_channel
+
+	column merchant_category
+		dataType: string
+		lineageTag: 54ff4573-bbc9-450a-8b4b-fc8566102031
+		summarizeBy: none
+		sourceColumn: merchant_category
+
+	column amount
+		dataType: double
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		lineageTag: c394911c-96e7-4276-b724-1008a988a95e
+		summarizeBy: sum
+		sourceColumn: amount
+
+	column currency
+		dataType: string
+		lineageTag: 391ef8e8-64e9-4738-8bae-bd238f105f2c
+		summarizeBy: none
+		sourceColumn: currency
+
+	column is_salary
+		dataType: boolean
+		lineageTag: 42905a2a-0eb8-4cdc-9c46-6d8e7a0a8a99
+		summarizeBy: none
+		sourceColumn: is_salary
+
+	column is_transfer
+		dataType: boolean
+		lineageTag: 738bf3ca-9baf-4c14-b5c1-b71054375adf
+		summarizeBy: none
+		sourceColumn: is_transfer
+
+	column is_cash_withdrawal
+		dataType: boolean
+		lineageTag: 613e5790-b981-4ce4-bb70-9c2ae5f2a20d
+		summarizeBy: none
+		sourceColumn: is_cash_withdrawal
+
+	column balance_after_transaction
+		dataType: double
+		formatString: €#,##0.00;[Red]-€#,##0.00
+		lineageTag: fe4feed5-c6b3-45f4-a050-323aaa83e99a
+		summarizeBy: sum
+		sourceColumn: balance_after_transaction
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTransactions = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5433", "financial_analytics"),
+				    Data = Value.NativeQuery(Source, "SELECT transaction_id, account_id, customer_id, transaction_timestamp::date AS transaction_date, transaction_type, payment_channel, merchant_category, amount, currency, is_salary, is_transfer, is_cash_withdrawal, balance_after_transaction FROM french_banking.transactions")
+				in
+				    Data
+

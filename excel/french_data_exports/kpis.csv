@@ -1,0 +1,2 @@
+customer_count,account_count,account_balance_snapshot,loan_count,loan_principal,loan_outstanding_snapshot,transaction_volume,signed_transaction_flow,card_count,card_payment_count,active_customer_count,fee_event_count
+2000,6023,276634967.02511245,814,116705305.54,98800649.88,4715077,27064953.02,3590,3907528,2000,251105

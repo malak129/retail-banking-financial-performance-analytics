@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "product_adoption",
+  "position": {
+    "x": 780,
+    "y": 240,
+    "z": 1,
+    "height": 390,
+    "width": 470,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomers"
+                    }
+                  },
+                  "Property": "customer_segment"
+                }
+              },
+              "queryRef": "DimCustomers.customer_segment",
+              "nativeQueryRef": "customer_segment",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Account Owners"
+                }
+              },
+              "queryRef": "_Measures.Account Owners",
+              "nativeQueryRef": "Account Owners"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Card Owners"
+                }
+              },
+              "queryRef": "_Measures.Card Owners",
+              "nativeQueryRef": "Card Owners"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Loan Owners"
+                }
+              },
+              "queryRef": "_Measures.Loan Owners",
+              "nativeQueryRef": "Loan Owners"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Subscription Owners"
+                }
+              },
+              "queryRef": "_Measures.Subscription Owners",
+              "nativeQueryRef": "Subscription Owners"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
